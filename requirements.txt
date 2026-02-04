@@ -1,0 +1,24 @@
+# --- 核心框架 ---
+langchain==1.2.8
+langchain-community==0.4.1
+langchain-core==1.2.8
+langchain-openai==1.1.7
+langchain-neo4j==0.8.0
+langchain-mcp-adapters==0.2.1
+langgraph==1.0.7
+langgraph-checkpoint==4.0.0
+langgraph-prebuilt==1.0.7
+
+# --- 数据库驱动 ---
+redis==5.0.1
+neo4j==6.1.0
+
+# --- gRPC 通信 ---
+grpcio==1.76.0
+grpcio-tools==1.76.0
+
+# --- 基础工具 ---
+pydantic==2.12.5
+mcp==1.25.0
+python-dotenv==1.2.1
+aiohttp==3.13.3

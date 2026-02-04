@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # 1. 你的核心 Agent 服务
+  linux-agent:
+    build: .  # 使用当前目录的 Dockerfile 构建
+    container_name: agent_server
+    ports:
+      - "50051:50051"  # 映射 gRPC 端口
+    environment:
+      - SILICON_TOKEN=${SILICON_TOKEN} # 从 .env 文件读取
+      - REDIS_URL=redis://redis_db:6379 # 注意：这里主机名变成了 redis_db
+      - NEO4J_URI=${NEO4J_URI}
+      - NEO4J_USER=${NEO4J_USER}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD}
+    depends_on:
+      - redis_db
+    volumes:
+      # 挂载本地代码，方便调试（可选）
+      - ./src:/app/src
+    restart: always
+
+  # 2. Redis 服务
+  redis_db:
+    image: redis:alpine
+    container_name: agent_redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:

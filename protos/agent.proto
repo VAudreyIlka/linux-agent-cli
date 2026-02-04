@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package agent;
+
+// 定义服务
+service LinuxAgent {
+    // 核心对话接口：客户端发一条，服务端流式回多条
+    rpc Chat (ChatRequest) returns (stream ChatResponse) {}
+}
+
+// 请求体
+message ChatRequest {
+    string session_id = 1;  // 会话ID，用于 LangGraph 记忆
+    string user_input = 2;  // 用户问题
+}
+
+// 响应体
+message ChatResponse {
+    string content = 1;     // AI 的回复片段
+    string source = 2;   // 当前在哪个节点 (Supervisor/Filesystem...)
+}
