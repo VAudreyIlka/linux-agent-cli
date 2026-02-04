@@ -118,7 +118,7 @@ python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. protos/agent.
 
 ## 📄 License
 
-[MIT](https://www.google.com/search?q=LICENSE) © 2026 YourName
+[MIT](https://www.google.com/search?q=LICENSE) © VAudrey Ilka
 
 ```
 
