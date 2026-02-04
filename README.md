@@ -28,17 +28,22 @@
 
 ---
 
-## 📂 项目结构
+## 📂 项目结构 (Structure)
 
 ```text
 linux-agent-cli/
 ├── docker-compose.yml      # 全栈环境编排 (Redis, Neo4j, Server)
-├── Dockerfile              # 混合运行时构建 (Python + Node.js)
-├── protos/                 # gRPC 协议定义
+├── Dockerfile              # Python + Node.js 混合环境构建
+├── protos/                 # gRPC 协议定义 (agent.proto)
 ├── scripts/
 │   └── etl_pipeline.py     # RAG 数据清洗与入库脚本
 └── src/
-    └── MultiAgent/         # 核心代码目录
+    └── MultiAgent/
+        ├── Director.py     # LangGraph 状态机与路由逻辑
+        ├── McpHelper.py    # MCP 协议客户端封装
+        ├── GraphLoader.py  # 知识库加载器
+        ├── client.py       # gRPC 客户端
+        └── server.py       # gRPC 异步服务端
 
 ```
 
